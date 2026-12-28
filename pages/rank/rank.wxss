@@ -1,0 +1,563 @@
+page {
+    background-color: #f6f1e7;
+    color: #223a35;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    font-size: 28rpx;
+    word-wrap: break-word;
+}
+
+button::after {
+    display: none;
+}
+
+.page-root {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    box-sizing: border-box;
+    padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+    overflow: hidden;
+    background-color: #f6f1e7;
+    background-image: linear-gradient(180deg, #f8f3e9 0%, #f3eee2 60%, #edf1ea 100%);
+}
+
+.page-watermark {
+    position: absolute;
+    top: 130rpx;
+    right: -36rpx;
+    z-index: 0;
+    color: rgba(31, 74, 65, 0.05);
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 340rpx;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.container,
+.mjMax,
+.mjMaxTwo {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.mjBody {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.rank-hero {
+    flex: none;
+    padding: 28rpx 38rpx 18rpx;
+}
+
+.hero__brand {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.hero__seal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46rpx;
+    height: 46rpx;
+    border-radius: 8rpx;
+    border: 2rpx solid rgba(47, 107, 94, 0.42);
+    background: rgba(255, 253, 248, 0.6);
+    box-shadow: none;
+    color: #1f4a41;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 26rpx;
+    line-height: 1;
+}
+
+.hero__eyebrow {
+    margin-left: 14rpx;
+    color: #2f6b5e;
+    font-size: 24rpx;
+    letter-spacing: 6rpx;
+}
+
+.hero__rule {
+    flex: 1;
+    height: 1rpx;
+    margin-left: 20rpx;
+    background: linear-gradient(90deg, rgba(184, 148, 77, 0.55), rgba(184, 148, 77, 0));
+}
+
+.hero__title {
+    margin-top: 18rpx;
+    color: #223a35;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 46rpx;
+    font-weight: 600;
+    letter-spacing: 3rpx;
+    line-height: 1.25;
+}
+
+.hero__subtitle {
+    margin-top: 8rpx;
+    color: #66706a;
+    font-size: 24rpx;
+    letter-spacing: 1rpx;
+    line-height: 1.5;
+}
+
+.rank-tabs {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin: 12rpx 30rpx 0;
+    padding: 8rpx;
+    box-sizing: border-box;
+    border: 1rpx solid rgba(184, 148, 77, 0.22);
+    border-radius: 999rpx;
+    background: rgba(255, 253, 248, 0.62);
+    box-shadow: none;
+}
+
+.rank-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 64rpx;
+    border-radius: 999rpx;
+    color: #7a8178;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 28rpx;
+    letter-spacing: 2rpx;
+    line-height: 1;
+}
+
+.rank-tab--active {
+    background: #1f4a41;
+    box-shadow: 0 4rpx 10rpx rgba(31, 74, 65, 0.16);
+    color: #f8f4ea;
+    font-weight: 600;
+}
+
+.mjRankingMax {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.mjRanking_2 {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.mjRanking_2 .max {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    margin: 16rpx 30rpx 0;
+}
+
+.mjRanking_2 .max .maxbox {
+    flex: 1;
+    width: 100%;
+    height: 0;
+    min-height: 0;
+    box-sizing: border-box;
+}
+
+.mjRanking_2 .max .maxbox .box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12rpx;
+    padding: 20rpx 24rpx;
+    box-sizing: border-box;
+    border: 1rpx solid rgba(184, 148, 77, 0.2);
+    border-radius: 14rpx;
+    background: #fffdf8;
+    box-shadow: 0 2rpx 6rpx rgba(75, 66, 48, 0.05);
+}
+
+.mjRanking_2 .max .maxbox .box:first-child {
+    margin-top: 0;
+}
+
+.mjRanking_2 .max .maxbox .box:last-child {
+    margin-bottom: 16rpx;
+}
+
+.mjRanking_2 .max .maxbox .box .minbox_1 {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64rpx;
+    height: 64rpx;
+    margin-right: 18rpx;
+}
+
+.rank-medal,
+.rank-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56rpx;
+    height: 56rpx;
+    border-radius: 50%;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 28rpx;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rank-medal--1 {
+    background: linear-gradient(145deg, #d9b56a 0%, #a47a32 100%);
+    box-shadow: inset 0 0 0 2rpx rgba(255, 255, 255, 0.28);
+    color: #fffdf8;
+}
+
+.rank-medal--2 {
+    background: linear-gradient(145deg, #d7dcd6 0%, #9aa49d 100%);
+    box-shadow: inset 0 0 0 2rpx rgba(255, 255, 255, 0.3);
+    color: #223a35;
+}
+
+.rank-medal--3 {
+    background: linear-gradient(145deg, #d29a6a 0%, #96603a 100%);
+    box-shadow: inset 0 0 0 2rpx rgba(255, 255, 255, 0.22);
+    color: #fff8f0;
+}
+
+.rank-num {
+    background: rgba(47, 107, 94, 0.06);
+    color: #66706a;
+    font-size: 26rpx;
+    font-weight: 600;
+}
+
+.mjRanking_2 .max .maxbox .box .minbox_2 {
+    flex: none;
+    display: block;
+    width: 84rpx;
+    height: 84rpx;
+    box-sizing: border-box;
+    border: 3rpx solid rgba(184, 148, 77, 0.45);
+    border-radius: 50%;
+    background: #f4eedf;
+}
+
+.mjRanking_2 .max .maxbox .box .minbox_2.minbox_2--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(47, 107, 94, 0.1);
+    color: #2f6b5e;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+}
+
+.mjRanking_2 .max .maxbox .box .minbox_3 {
+    flex: 1;
+    min-width: 0;
+    margin-left: 20rpx;
+}
+
+.mjRanking_2 .max .maxbox .box .minbox_3 .min1 {
+    color: #223a35;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 30rpx;
+    line-height: 1.35;
+}
+
+.mjRanking_2 .max .maxbox .box .minbox_3 .min2 {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 8rpx;
+    color: #7a8178;
+    font-size: 24rpx;
+    line-height: 1.4;
+}
+
+.mjRanking_2 .max .maxbox .box .minbox_3 .min2.rank-pass-sub {
+    color: #66706a;
+    font-size: 24rpx;
+    letter-spacing: 0.5rpx;
+}
+
+.mjRanking_2 .max .maxbox .box .minbox_3 .min2.rank-battle-sub {
+    color: #6f5a32;
+    font-size: 24rpx;
+    letter-spacing: 0.5rpx;
+}
+
+.mjRanking_2 .max .maxbox .box .minbox_4 {
+    flex: none;
+    display: flex;
+    align-items: baseline;
+    margin-left: 16rpx;
+    color: #7a8178;
+}
+
+.minbox_4__prefix {
+    margin-right: 4rpx;
+    color: #8a8f84;
+    font-size: 22rpx;
+}
+
+.minbox_4__num {
+    margin-right: 4rpx;
+    color: #1f4a41;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 38rpx;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.minbox_4__label {
+    font-size: 22rpx;
+}
+
+.lineNum_1 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+}
+
+.mjRanking_3 {
+    flex: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin: 16rpx 30rpx 0;
+    padding: 20rpx 28rpx;
+    box-sizing: border-box;
+    border: 1rpx solid rgba(184, 148, 77, 0.3);
+    border-radius: 14rpx;
+    background: #fffdf8;
+    box-shadow: inset 6rpx 0 0 #b8944d, 0 2rpx 8rpx rgba(131, 105, 60, 0.06);
+    color: #223a35;
+}
+
+.my-rank__avatar {
+    flex: none;
+    display: block;
+    width: 80rpx;
+    height: 80rpx;
+    box-sizing: border-box;
+    border: 2rpx solid rgba(184, 148, 77, 0.55);
+    border-radius: 50%;
+    background: #f4eedf;
+}
+
+.my-rank__avatar.my-rank__avatar--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(47, 107, 94, 0.1);
+    color: #2f6b5e;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+}
+
+.my-rank__info {
+    flex: 1;
+    min-width: 0;
+    margin-left: 20rpx;
+}
+
+.my-rank__info .min1 {
+    color: #223a35;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 30rpx;
+    line-height: 1.35;
+}
+
+.my-rank__info .min2 {
+    margin-top: 6rpx;
+    color: #7a8178;
+    font-size: 24rpx;
+    line-height: 1.4;
+}
+
+.mjRanking_3 .min3 {
+    flex: none;
+    margin-left: 16rpx;
+    text-align: right;
+}
+
+.my-rank__level {
+    color: #a47c36;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 40rpx;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.my-rank__level--muted {
+    color: #8a8f84;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    font-size: 28rpx;
+    font-weight: 600;
+    letter-spacing: 1rpx;
+}
+
+.my-rank__label {
+    margin-top: 6rpx;
+    color: #66706a;
+    font-size: 22rpx;
+    letter-spacing: 1rpx;
+    line-height: 1.3;
+}
+
+.mjRanking_4 {
+    position: relative;
+    flex: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 400rpx;
+    height: 84rpx;
+    margin: 20rpx auto 0;
+    border-radius: 999rpx;
+    background: #1f4a41;
+    box-shadow: 0 6rpx 14rpx rgba(31, 74, 65, 0.16);
+    color: #f8f4ea;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 30rpx;
+    letter-spacing: 2rpx;
+}
+
+.mjRanking_4 button {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+}
+
+.rank-state {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 16rpx 30rpx 0;
+    padding: 40rpx;
+    box-sizing: border-box;
+    overflow-y: auto;
+    border: 1rpx solid rgba(184, 148, 77, 0.22);
+    border-radius: 14rpx;
+    background: #fffdf8;
+    box-shadow: 0 2rpx 6rpx rgba(75, 66, 48, 0.05);
+    color: #4a5a54;
+    font-size: 28rpx;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.rank-spinner {
+    width: 64rpx;
+    height: 64rpx;
+    margin-bottom: 24rpx;
+    border: 6rpx solid rgba(47, 107, 94, 0.18);
+    border-top-color: #2f6b5e;
+    border-radius: 50%;
+    animation: rank-spin 0.8s linear infinite;
+}
+
+@keyframes rank-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.rank-retry {
+    margin-top: 32rpx;
+    padding: 0 48rpx;
+    height: 76rpx;
+    line-height: 76rpx;
+    border-radius: 999rpx;
+    background: #1f4a41;
+    box-shadow: 0 4rpx 10rpx rgba(31, 74, 65, 0.14);
+    color: #f8f4ea;
+    font-size: 28rpx;
+}
+
+.rank-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 120rpx 20rpx;
+    color: #8a8f84;
+    font-size: 28rpx;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.rank-empty__title {
+    color: #5a655f;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 30rpx;
+    font-weight: 600;
+    letter-spacing: 2rpx;
+}
+
+.rank-empty__tip {
+    margin-top: 12rpx;
+    color: #767d73;
+    font-size: 24rpx;
+    letter-spacing: 1rpx;
+}
+
+.rank-empty__btn {
+    height: 68rpx;
+    margin-top: 32rpx;
+    padding: 0 46rpx;
+    border-radius: 999rpx;
+    background: #1f4a41;
+    box-shadow: 0 4rpx 10rpx rgba(31, 74, 65, 0.14);
+    color: #f8f4ea;
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 26rpx;
+    letter-spacing: 2rpx;
+    line-height: 68rpx;
+}

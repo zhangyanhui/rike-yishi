@@ -1,0 +1,243 @@
+<view class="battle-page">
+    <view class="page-grain"></view>
+    <view class="battle-watermark">战</view>
+
+    <view class="state-box" wx:if="{{pageState === 'loading'}}">
+        <view class="state-spinner"></view>
+        <text class="state-text">正在准备对战...</text>
+    </view>
+
+    <view class="state-box" wx:elif="{{pageState === 'error'}}">
+        <view class="state-seal">叹</view>
+        <text class="state-text">{{errorText}}</text>
+        <view class="state-actions">
+            <button class="btn btn--primary" bindtap="createRoom" hover-class="btn--hover">发起新对战</button>
+            <button class="btn btn--ghost" bindtap="goHome" hover-class="btn--hover">返回首页</button>
+        </view>
+    </view>
+
+    <block wx:elif="{{pageState === 'lobby'}}">
+        <view class="battle-hero">
+            <view class="battle-hero__eyebrow">好友约战</view>
+            <view class="battle-hero__title">诗词对战</view>
+            <view class="battle-hero__subtitle">{{durationSec}} 秒限时 · 答对多者胜 · 同分用时短者胜</view>
+        </view>
+
+        <view class="lobby-card">
+            <view class="seat">
+                <view class="avatar">{{myInitial}}</view>
+                <view class="seat__name">{{myName}}</view>
+                <view class="seat__tag">{{isCreator ? '已就位' : '已加入'}}</view>
+            </view>
+            <view class="lobby-vs">VS</view>
+            <view class="seat seat--empty">
+                <view class="avatar avatar--empty">?</view>
+                <view class="seat__name seat__name--muted">等待好友</view>
+                <view class="seat__tag">待加入</view>
+            </view>
+        </view>
+
+        <view class="room-code-card">
+            <text class="room-code-card__label">房间号</text>
+            <text class="room-code-card__value">{{roomCode || '------'}}</text>
+            <view class="room-code-card__copy" bindtap="copyRoomCode" hover-class="room-code-card__copy--hover">复制</view>
+        </view>
+
+        <button class="btn btn--primary btn--share" open-type="share" hover-class="btn--hover">
+            <text class="btn__main">邀请好友加入</text>
+            <text class="btn__sub">转发卡片给好友，点击即可开局</text>
+        </button>
+
+        <view class="lobby-wait">
+            <view class="mini-spinner"></view>
+            <text class="lobby-wait__text">等待好友加入...</text>
+        </view>
+
+        <view class="lobby-join">
+            <view class="lobby-join__title">有好友的房间号？输入加入</view>
+            <view class="lobby-join__row">
+                <input class="lobby-join__input" value="{{joinCode}}" bindinput="bindJoinCodeInput"
+                    maxlength="6" placeholder="6 位房间号" placeholder-class="lobby-join__placeholder"
+                    confirm-type="done" bindconfirm="tapJoinByCode" />
+                <view class="lobby-join__btn {{joinCode && !joining ? '' : 'lobby-join__btn--disabled'}}"
+                    bindtap="tapJoinByCode" hover-class="btn--hover">{{joining ? '加入中...' : '加入'}}</view>
+            </view>
+            <view class="lobby-join__error" wx:if="{{joinError}}">{{joinError}}</view>
+        </view>
+
+        <view class="rule-card">
+            <view class="rule-card__title">对战规则</view>
+            <view class="rule-item">
+                <view class="rule-item__dot"></view>
+                <text class="rule-item__text">双方同时开始，各自拥有 {{durationSec}} 秒答题时间。</text>
+            </view>
+            <view class="rule-item">
+                <view class="rule-item__dot"></view>
+                <text class="rule-item__text">题目随机抽取，双方作答同一套题，顺序一致。</text>
+            </view>
+            <view class="rule-item">
+                <view class="rule-item__dot"></view>
+                <text class="rule-item__text">答对题数多者获胜；答对相同时，用时更短者获胜。</text>
+            </view>
+            <view class="rule-item">
+                <view class="rule-item__dot"></view>
+                <text class="rule-item__text">每题只能作答一次，可跳过；答错不扣分。</text>
+            </view>
+        </view>
+
+        <button class="btn btn--ghost lobby-home-btn" bindtap="goHome" hover-class="btn--hover">返回首页</button>
+    </block>
+
+    <block wx:elif="{{pageState === 'playing'}}">
+        <view class="score-bar">
+            <view class="score-player">
+                <view class="avatar avatar--small">{{myInitial}}</view>
+                <view class="score-player__meta">
+                    <text class="score-player__name">{{myName}}</text>
+                    <text class="score-player__correct">{{correctCount}} 题</text>
+                </view>
+            </view>
+            <view class="timer {{timeLeft <= 10 ? 'timer--danger' : ''}}">
+                <text class="timer__num">{{timeLeft}}</text>
+                <text class="timer__unit">秒</text>
+            </view>
+            <view class="score-player score-player--right">
+                <view class="score-player__meta score-player__meta--right">
+                    <text class="score-player__name">{{opponentName || '好友'}}</text>
+                    <text class="score-player__correct score-player__correct--muted">限时答题</text>
+                </view>
+                <view class="avatar avatar--small">{{opponentInitial || '友'}}</view>
+            </view>
+        </view>
+
+        <view class="timer-track">
+            <view class="timer-fill {{timeLeft <= 10 ? 'timer-fill--danger' : ''}}" style="width:{{timePercent}}%"></view>
+        </view>
+
+        <view class="progress-line">
+            <text class="progress-line__text">第 {{questionNo}} / {{totalQuestions}} 题</text>
+            <text class="progress-line__tip">每题只能作答一次</text>
+        </view>
+
+        <view class="question-card">
+            <view class="question-meta">
+                <text class="question-type">{{subjectType}}</text>
+                <view class="question-rule"></view>
+                <text class="question-no">{{questionNo}}/{{totalQuestions}}</text>
+            </view>
+            <view class="question-body">
+                <image wx:if="{{questionImageHave}}" class="question-image" src="{{questionImage}}" mode="aspectFit"></image>
+                <text wx:else class="question-text {{subjectalignleft ? 'question-text--left' : ''}}">{{questionText}}</text>
+            </view>
+        </view>
+
+        <view class="feedback {{feedbackType === 'ok' ? 'feedback--ok' : (feedbackType === 'bad' ? 'feedback--bad' : 'feedback--idle')}}">
+            <text wx:if="{{feedbackText}}">{{feedbackText}}</text>
+            <text wx:else>答对越多越好，同分比用时</text>
+        </view>
+
+        <view wx:if="{{resuletextDisplay}}" class="fill-area">
+            <view class="fill-row">
+                <button wx:for="{{resultTextShow}}" wx:for-item="result" wx:for-index="index" wx:key="index"
+                    bindtap="bindResultTap" data-index="{{index}}"
+                    class="{{resultTextShowIsabled[index] == 1 ? 'fill-slot' : 'fill-slot fill-slot--fixed'}}"
+                    plain="true">
+                    <text class="fill-slot__text">{{result}}</text>
+                </button>
+            </view>
+            <view class="tile-row">
+                <button wx:for="{{wordlist}}" wx:for-item="word" wx:for-index="index" wx:key="index"
+                    bindtap="bindWordTap" data-index="{{index}}"
+                    class="{{wordShowStatus[index] == 1 ? 'tile' : 'tile tile--used'}}"
+                    plain="true">
+                    <text class="tile__text">{{word}}</text>
+                </button>
+            </view>
+        </view>
+        <view wx:else class="choice-list">
+            <button wx:for="{{resultSelecttext}}" wx:for-item="word" wx:for-index="index" wx:key="index"
+                bindtap="bindSelectTap" data-index="{{index}}" class="choice-item" plain="true" hover-class="choice-item--hover">
+                <text class="choice-item__text" style="font-size:{{word.length<12?38:word.length>20?26:32}}rpx">{{word}}</text>
+            </button>
+        </view>
+
+        <button class="skip-btn" bindtap="bindSkipQuestionTap" hover-class="skip-btn--hover">跳过本题</button>
+    </block>
+
+    <view class="state-box" wx:elif="{{pageState === 'submitting'}}">
+        <view class="state-spinner"></view>
+        <text class="state-text">正在提交成绩...</text>
+    </view>
+
+    <view class="state-box" wx:elif="{{pageState === 'submitError'}}">
+        <view class="state-seal">憾</view>
+        <text class="state-text">{{errorText}}</text>
+        <view class="state-actions">
+            <button class="btn btn--primary" bindtap="submitBattle" hover-class="btn--hover">重新提交</button>
+            <button class="btn btn--ghost" bindtap="goHome" hover-class="btn--hover">返回首页</button>
+        </view>
+    </view>
+
+    <block wx:elif="{{pageState === 'waitingResult'}}">
+        <view class="battle-hero">
+            <view class="battle-hero__eyebrow">对战完成</view>
+            <view class="battle-hero__title">等待对方提交</view>
+            <view class="battle-hero__subtitle">你的成绩已记录，好友完成后即可揭晓胜负</view>
+        </view>
+
+        <view class="waiting-card">
+            <view class="waiting-card__score">
+                <text class="waiting-card__label">你答对了</text>
+                <view class="waiting-card__value">
+                    <text class="waiting-card__num">{{myCorrect}}</text>
+                    <text class="waiting-card__unit">题</text>
+                </view>
+                <text class="waiting-card__time">用时 {{myElapsedText}} 秒</text>
+            </view>
+            <view class="waiting-card__status">
+                <view class="mini-spinner"></view>
+                <text class="lobby-wait__text">等待 {{opponentName || '好友'}} 完成...</text>
+            </view>
+        </view>
+
+        <button class="btn btn--ghost waiting-home-btn" bindtap="goHome" hover-class="btn--hover">返回首页</button>
+    </block>
+
+    <block wx:elif="{{pageState === 'result'}}">
+        <view class="result-hero">
+            <view class="result-seal result-seal--{{resultType}}">{{resultType === 'win' ? '胜' : (resultType === 'lose' ? '负' : '和')}}</view>
+            <view class="result-hero__title">{{resultTitle}}</view>
+            <view class="result-hero__subtitle">{{resultSubtitle}}</view>
+        </view>
+
+        <view class="result-card">
+            <view class="result-player {{resultType === 'win' ? 'result-player--winner' : ''}}">
+                <view class="avatar">{{myInitial}}</view>
+                <view class="result-player__name">{{myName}}</view>
+                <view class="result-player__score">
+                    <text class="result-player__num">{{myCorrect}}</text>
+                    <text class="result-player__unit">题</text>
+                </view>
+                <view class="result-player__time">用时 {{myElapsedText}} 秒</view>
+            </view>
+            <view class="result-vs">VS</view>
+            <view class="result-player {{resultType === 'lose' ? 'result-player--winner' : ''}}">
+                <view class="avatar">{{opponentInitial || '友'}}</view>
+                <view class="result-player__name">{{opponentName || '好友'}}</view>
+                <view class="result-player__score">
+                    <text class="result-player__num">{{opponentCorrect}}</text>
+                    <text class="result-player__unit">题</text>
+                </view>
+                <view class="result-player__time" wx:if="{{opponentFinished}}">用时 {{opponentElapsedText}} 秒</view>
+                <view class="result-player__time" wx:else>未提交</view>
+            </view>
+        </view>
+
+        <view class="result-rule">先比答对题数，多者胜；答对相同时，用时短者胜。</view>
+
+        <view class="result-actions">
+            <button class="btn btn--primary" bindtap="createRoom" hover-class="btn--hover">再来一局</button>
+            <button class="btn btn--ghost" bindtap="goHome" hover-class="btn--hover">返回首页</button>
+        </view>
+    </block>
+</view>

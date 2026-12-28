@@ -1,0 +1,17 @@
+{
+    "pages": [
+        "pages/index/index",
+        "pages/login2/login",
+        "pages/home/home",
+        "pages/rank/rank",
+        "pages/battle/battle"
+    ],
+    "window": {
+        "backgroundTextStyle": "dark",
+        "navigationBarBackgroundColor": "#f6f1e7",
+        "navigationBarTitleText": "",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f6f1e7"
+    },
+    "lazyCodeLoading": "requiredComponents"
+}

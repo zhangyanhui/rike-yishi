@@ -1,0 +1,138 @@
+<template name="wrongWindow">
+    <view class="{{wrongWindowshow?'okWindowshow':'okWindowhide'}}">
+        <view class="popup-card">
+            <view class="popup-hero">
+                <view class="popup-hero__deco">诗</view>
+                <view class="popup-head">
+                    <view class="popup-head__main">
+                        <view class="popup-eyebrow">正确答案</view>
+                        <text class="popup-answer" style="font-size:{{resultTextnext.length<8?46:resultTextnext.length<16?38:32}}rpx">{{resultTextnext}}</text>
+                    </view>
+                </view>
+                <view class="popup-reward">
+                    <view class="popup-coin"></view>
+                    <text class="popup-reward__text">{{wrongWindowRewardText}}</text>
+                </view>
+            </view>
+            <view class="popup-body">
+                <view class="page-grain"></view>
+                <view class="study-tabs">
+                    <block wx:for="{{okWindowTabLabels}}" wx:for-index="index" wx:key="*this">
+                        <button wx:if="{{okWindowbtnlist[index]==1}}" id="{{index}}" bindtap="bindokWindowbtn" class="study-tab {{okWindowShowindex==index?'study-tab--active':''}}" hover-class="study-tab--hover" plain="true">{{item}}</button>
+                    </block>
+                </view>
+                <scroll-view scroll-y="true" class="study-scroll">
+                    <view wx:if="{{okWindowShowindex==0 && okWindowbtnlist[0]==1}}" class="study-poem">
+                        <view class="study-poem__title">{{okWindowpoetryname}}</view>
+                        <view class="study-poem__meta" wx:if="{{okWindowauthorname || okWindowauthortime}}">
+                            <text>{{okWindowauthorname}}</text>
+                            <text class="study-poem__dot" wx:if="{{okWindowauthorname && okWindowauthortime}}">·</text>
+                            <text>{{okWindowauthortime}}</text>
+                        </view>
+                        <view class="study-poem__rule"></view>
+                        <text class="study-text study-text--poem">{{okWindowcontenttext}}</text>
+                    </view>
+                    <view wx:elif="{{okWindowShowindex==1}}" class="study-section">
+                        <view class="study-section__title">
+                            <view class="study-section__mark"></view>
+                            <text>译文及注解</text>
+                        </view>
+                        <view class="study-paragraphs">
+                            <text wx:for="{{okWindowtranslateparas}}" wx:key="*this" class="study-paragraph">{{item}}</text>
+                        </view>
+                    </view>
+                    <view wx:elif="{{okWindowShowindex==2}}" class="study-section">
+                        <view class="study-section__title">
+                            <view class="study-section__mark"></view>
+                            <text>鉴赏</text>
+                        </view>
+                        <view class="study-paragraphs">
+                            <text wx:for="{{okWindowappreciationparas}}" wx:key="*this" class="study-paragraph">{{item}}</text>
+                        </view>
+                    </view>
+                    <view wx:elif="{{okWindowShowindex==3}}" class="study-section">
+                        <view class="study-section__title">
+                            <view class="study-section__mark"></view>
+                            <text>作者介绍</text>
+                        </view>
+                        <view class="study-paragraphs">
+                            <text wx:for="{{okWindowauthorparas}}" wx:key="*this" class="study-paragraph">{{item}}</text>
+                        </view>
+                    </view>
+                </scroll-view>
+            </view>
+            <view class="popup-actions">
+                <view class="popup-btn popup-btn--primary" bindtap="bindokWindowNextbtn" hover-class="popup-btn--hover">继续闯关</view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="okWindow">
+    <view class="{{okWindowshow?'okWindowshow':'okWindowhide'}}">
+        <view class="popup-card">
+            <view class="popup-hero">
+                <view class="popup-hero__deco">诗</view>
+                <view class="popup-head">
+                    <view class="popup-head__main">
+                        <view class="popup-eyebrow">{{okWindowEyebrow}}</view>
+                        <text class="popup-answer" style="font-size:{{resultTextnext.length<10?46:resultTextnext.length<18?38:32}}rpx">{{resultTextnext}}</text>
+                    </view>
+                </view>
+                <view class="popup-reward">
+                    <view class="popup-coin"></view>
+                    <text class="popup-reward__text">{{okWindowRewardText}}</text>
+                </view>
+            </view>
+            <view class="popup-body">
+                <view class="page-grain"></view>
+                <view class="study-tabs">
+                    <block wx:for="{{okWindowTabLabels}}" wx:for-index="index" wx:key="*this">
+                        <button wx:if="{{okWindowbtnlist[index]==1}}" id="{{index}}" bindtap="bindokWindowbtn" class="study-tab {{okWindowShowindex==index?'study-tab--active':''}}" hover-class="study-tab--hover" plain="true">{{item}}</button>
+                    </block>
+                </view>
+                <scroll-view scroll-y="true" class="study-scroll">
+                    <view wx:if="{{okWindowShowindex==0 && okWindowbtnlist[0]==1}}" class="study-poem">
+                        <view class="study-poem__title">{{okWindowpoetryname}}</view>
+                        <view class="study-poem__meta" wx:if="{{okWindowauthorname || okWindowauthortime}}">
+                            <text>{{okWindowauthorname}}</text>
+                            <text class="study-poem__dot" wx:if="{{okWindowauthorname && okWindowauthortime}}">·</text>
+                            <text>{{okWindowauthortime}}</text>
+                        </view>
+                        <view class="study-poem__rule"></view>
+                        <text class="study-text study-text--poem">{{okWindowcontenttext}}</text>
+                    </view>
+                    <view wx:elif="{{okWindowShowindex==1}}" class="study-section">
+                        <view class="study-section__title">
+                            <view class="study-section__mark"></view>
+                            <text>译文及注解</text>
+                        </view>
+                        <view class="study-paragraphs">
+                            <text wx:for="{{okWindowtranslateparas}}" wx:key="*this" class="study-paragraph">{{item}}</text>
+                        </view>
+                    </view>
+                    <view wx:elif="{{okWindowShowindex==2}}" class="study-section">
+                        <view class="study-section__title">
+                            <view class="study-section__mark"></view>
+                            <text>鉴赏</text>
+                        </view>
+                        <view class="study-paragraphs">
+                            <text wx:for="{{okWindowappreciationparas}}" wx:key="*this" class="study-paragraph">{{item}}</text>
+                        </view>
+                    </view>
+                    <view wx:elif="{{okWindowShowindex==3}}" class="study-section">
+                        <view class="study-section__title">
+                            <view class="study-section__mark"></view>
+                            <text>作者介绍</text>
+                        </view>
+                        <view class="study-paragraphs">
+                            <text wx:for="{{okWindowauthorparas}}" wx:key="*this" class="study-paragraph">{{item}}</text>
+                        </view>
+                    </view>
+                </scroll-view>
+            </view>
+            <view class="popup-actions">
+                <view class="popup-btn popup-btn--primary" bindtap="bindokWindowNextbtn" hover-class="popup-btn--hover">继续闯关</view>
+            </view>
+        </view>
+    </view>
+</template>

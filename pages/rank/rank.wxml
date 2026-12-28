@@ -1,0 +1,105 @@
+<view class="page-root">
+    <view class="page-grain"></view>
+    <view class="page-watermark">榜</view>
+    <view class="container">
+        <view class="mjMax">
+            <view class="mjMaxTwo">
+                <view class="mjBody">
+                    <view class="rank-hero">
+                        <view class="hero__brand">
+                            <view class="hero__seal">榜</view>
+                            <text class="hero__eyebrow">日课一诗</text>
+                            <view class="hero__rule"></view>
+                        </view>
+                        <view class="hero__title">诗词排行</view>
+                        <view class="hero__subtitle">与诗友比高下，看看谁腹有诗书</view>
+                    </view>
+
+                    <view class="rank-tabs">
+                        <view class="rank-tab {{activeTab === 'pass' ? 'rank-tab--active' : ''}}"
+                            data-tab="pass" bindtap="switchTab">闯关榜</view>
+                        <view class="rank-tab {{activeTab === 'battle' ? 'rank-tab--active' : ''}}"
+                            data-tab="battle" bindtap="switchTab">对战榜</view>
+                    </view>
+
+                    <view class="mjRankingMax">
+                        <view class="rank-state" wx:if="{{loading}}">
+                            <view class="rank-spinner"></view>
+                            <text>排行榜加载中...</text>
+                        </view>
+                        <view class="rank-state" wx:elif="{{loadError}}">
+                            <text>排行榜加载失败，请检查网络后重试</text>
+                            <button class="rank-retry" bindtap="loadRankData">重新加载</button>
+                        </view>
+                        <block wx:else>
+                            <view class="mjRanking_2">
+                                <view class="max">
+                                    <scroll-view class="maxbox" scroll-y="true">
+                                        <block wx:if="{{activeTab === 'pass'}}">
+                                            <view class="box" wx:for="{{rank_friend}}" wx:for-item="item" wx:for-index="index" wx:key="_id">
+                                                <view class="minbox_1">
+                                                    <view class="rank-medal rank-medal--1" wx:if="{{item.displayRank==1}}">1</view>
+                                                    <view class="rank-medal rank-medal--2" wx:elif="{{item.displayRank==2}}">2</view>
+                                                    <view class="rank-medal rank-medal--3" wx:elif="{{item.displayRank==3}}">3</view>
+                                                    <text class="rank-num" wx:else>{{item.displayRank}}</text>
+                                                </view>
+                                                <view class="minbox_2 minbox_2--placeholder">{{item.initial}}</view>
+                                                <view class="minbox_3">
+                                                    <view class="min1 lineNum_1">{{item.nickName}}</view>
+                                                    <view class="min2 rank-pass-sub">第 {{item.pass}} 关 · {{item.credit}} 金币</view>
+                                                </view>
+                                            </view>
+                                            <view class="rank-empty" wx:if="{{!rank_friend || rank_friend.length == 0}}">还没有人上榜，快去闯关吧</view>
+                                        </block>
+                                        <block wx:else>
+                                            <view class="box" wx:for="{{battleRank}}" wx:for-item="item" wx:for-index="index" wx:key="_id">
+                                                <view class="minbox_1">
+                                                    <view class="rank-medal rank-medal--1" wx:if="{{item.displayRank==1}}">1</view>
+                                                    <view class="rank-medal rank-medal--2" wx:elif="{{item.displayRank==2}}">2</view>
+                                                    <view class="rank-medal rank-medal--3" wx:elif="{{item.displayRank==3}}">3</view>
+                                                    <text class="rank-num" wx:else>{{item.displayRank}}</text>
+                                                </view>
+                                                <view class="minbox_2 minbox_2--placeholder">{{item.initial}}</view>
+                                                <view class="minbox_3">
+                                                    <view class="min1 lineNum_1">{{item.nickName}}</view>
+                                                    <view class="min2 rank-battle-sub">{{item.battleSub}}</view>
+                                                </view>
+                                                <view class="minbox_4">
+                                                    <text class="minbox_4__prefix">最高</text>
+                                                    <text class="minbox_4__num">{{item.battleBestStreak}}</text>
+                                                    <text class="minbox_4__label">连胜</text>
+                                                </view>
+                                            </view>
+                                            <view class="rank-empty" wx:if="{{!battleRank || battleRank.length == 0}}">
+                                                <view class="rank-empty__title">还没有人对战上榜</view>
+                                                <view class="rank-empty__tip">邀请好友来一局，连胜即可登榜</view>
+                                                <button class="rank-empty__btn" bindtap="goBattle">去对战</button>
+                                            </view>
+                                        </block>
+                                    </scroll-view>
+                                </view>
+                            </view>
+
+                            <view class="mjRanking_3">
+                                <view class="my-rank__avatar my-rank__avatar--placeholder">{{user.initial}}</view>
+                                <view class="my-rank__info">
+                                    <view class="min1 lineNum_1">{{user.nickName}}</view>
+                                    <view class="min2">{{activeTab === 'pass' ? '第 ' + user.pass + ' 关 · ' + user.credit + ' 金币' : myBattleSummary}}</view>
+                                </view>
+                                <view class="min3">
+                                    <view class="my-rank__level {{activeTab === 'battle' && !myBattleLevel ? 'my-rank__level--muted' : ''}}">{{activeTab === 'pass' ? mylevel : (myBattleLevel || '未上榜')}}</view>
+                                    <view class="my-rank__label">我的排名</view>
+                                </view>
+                            </view>
+
+                            <view class="mjRanking_4">
+                                <view>{{activeTab === 'pass' ? '炫耀我的排名' : '炫耀我的连胜'}}</view>
+                                <button open-type="share"></button>
+                            </view>
+                        </block>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

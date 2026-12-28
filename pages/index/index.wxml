@@ -1,0 +1,122 @@
+<view class="page-root">
+    <view class="page-grain"></view>
+    <view class="page-watermark">诗</view>
+
+    <view class="main">
+        <view class="user">
+            <view class="user__avatar">
+                <view class="user__head">{{userInfo.initial}}</view>
+            </view>
+            <view class="user__msg" bindtap="goLogin">
+                <view class="user__name">{{userInfo.nickName}}</view>
+                <view class="user__login-tip" wx:if="{{userInfo.isGuest}}">登录保存进度 ›</view>
+                <view class="user__login-tip user__login-tip--done" wx:else>已登录</view>
+            </view>
+            <view class="user__gold">
+                <view class="coin"></view>
+                <view class="user__gold-info">
+                    <text class="user__gold-text">{{userInfo.credit}}</text>
+                    <text class="user__gold-label">金币</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="hero">
+            <view class="hero__brand">
+                <view class="hero__seal">日</view>
+                <text class="hero__eyebrow">课一诗</text>
+                <view class="hero__rule"></view>
+            </view>
+            <view class="hero__title">腹有诗书气自华</view>
+        </view>
+
+        <button catchtap="bindHomePlayTap" class="level-card" hover-class="level-card--hover">
+            <text class="level-card__deco">闯</text>
+            <view class="level-card__left">
+                <view class="level-card__tag">继续闯关</view>
+                <view class="level-card__num">
+                    <text class="level-card__text">第</text>
+                    <text class="level-card__n">{{userInfo.pass}}</text>
+                    <text class="level-card__text">关</text>
+                </view>
+                <view class="level-card__desc">答对得金币，解锁下一关</view>
+            </view>
+            <view class="level-card__cta">
+                <text class="level-card__cta-text">开始</text>
+                <view class="level-card__arrow"></view>
+            </view>
+        </button>
+
+        <view class="entry-row">
+            <button catchtap="goBattle" class="entry-card entry-card--battle" hover-class="entry-card--hover">
+                <view class="entry-card__body">
+                    <view class="entry-card__title">邀请对战</view>
+                    <view class="entry-card__desc">邀好友 · 限时对战</view>
+                </view>
+                <view class="entry-card__badge entry-card__badge--gold">战</view>
+            </button>
+            <button catchtap="goRank" class="entry-card entry-card--rank" hover-class="entry-card--hover">
+                <view class="entry-card__body">
+                    <view class="entry-card__title">诗词排行</view>
+                    <view class="entry-card__desc">与诗友比高下</view>
+                </view>
+                <view class="entry-card__badge">榜</view>
+            </button>
+        </view>
+
+        <view class="poem-card" bindtap="openPoemPoster" hover-class="poem-card--hover">
+            <view class="poem-card__head">
+                <view class="poem-card__eyebrow">
+                    <view class="poem-card__dot"></view>
+                    <text>今日一诗</text>
+                </view>
+                <text class="poem-card__date">{{lunarDate}}</text>
+            </view>
+            <view class="poem-card__quote">{{dailyPoem.line}}</view>
+            <view class="poem-card__foot">
+                <text class="poem-card__source">{{dailyPoem.source}}</text>
+                <text class="poem-card__more" catchtap="openPoemPoster">查看全诗 ›</text>
+            </view>
+        </view>
+    </view>
+
+    <button class="contact" hover-class="none" open-type="contact">
+        <view class="contact__dot"></view>
+        <text class="contact__text">联系诗友小助手</text>
+    </button>
+</view>
+
+<view class="poster-modal" wx:if="{{posterVisible}}">
+    <view class="poster-shell" catchtap="noop">
+        <view class="poster-topbar">
+            <view class="poster-close" bindtap="closePoemPoster" hover-class="poster-close--hover" aria-role="button" aria-label="关闭">
+                <view class="poster-close__bar poster-close__bar--a"></view>
+                <view class="poster-close__bar poster-close__bar--b"></view>
+            </view>
+        </view>
+        <scroll-view class="poster-scroll" scroll-y>
+            <view class="poster-stage" bindtap="closePoemPoster">
+                <view class="poster-frame" wx:if="{{posterPath}}" catchtap="previewPoster">
+                    <image class="poster-image" src="{{posterPath}}" mode="widthFix" show-menu-by-longpress="{{true}}" binderror="onPosterImageError" />
+                </view>
+                <view class="poster-placeholder" wx:elif="{{posterLoading}}" catchtap="noop">
+                    <view class="poster-placeholder__seal">诗</view>
+                    <view class="poster-placeholder__spinner"></view>
+                    <text class="poster-placeholder__text">正在生成海报…</text>
+                </view>
+                <view class="poster-placeholder poster-placeholder--error" wx:else catchtap="noop">
+                    <view class="poster-placeholder__seal poster-placeholder__seal--muted">诗</view>
+                    <text class="poster-placeholder__text">海报生成失败</text>
+                    <view class="poster-retry" catchtap="retryPoster">重新生成</view>
+                </view>
+                <text class="poster-tip" wx:if="{{posterPath}}" catchtap="previewPoster">轻触海报放大查看</text>
+            </view>
+        </scroll-view>
+        <view class="poster-actions" wx:if="{{posterPath}}" catchtap="noop">
+            <button class="poster-btn poster-btn--ghost" hover-class="poster-btn--hover" bindtap="savePoster" loading="{{posterSaving}}" disabled="{{posterSaving}}">保存相册</button>
+            <button class="poster-btn poster-btn--primary" hover-class="poster-btn--hover" bindtap="sharePoster">分享海报</button>
+        </view>
+    </view>
+</view>
+
+<canvas wx:if="{{posterCanvasMounted}}" type="2d" id="posterCanvas" class="poster-canvas"></canvas>

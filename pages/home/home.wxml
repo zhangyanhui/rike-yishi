@@ -1,0 +1,93 @@
+<import src="../templates/template.wxml"></import>
+<view class="page-root">
+    <view class="page-grain"></view>
+    <view class="page-watermark">诗</view>
+
+    <template is="okWindow" data="{{bindokWindowbtn:bindokWindowbtn,okWindowShowindex:okWindowShowindex,okWindowcontenttext:okWindowcontenttext,okWindowtranslateparas:okWindowtranslateparas,okWindowappreciationparas:okWindowappreciationparas,okWindowshow:okWindowshow,bindokWindowNextbtn:bindokWindowNextbtn,okWindowauthorparas:okWindowauthorparas,okWindowbtnlist:okWindowbtnlist,okWindowTabLabels:okWindowTabLabels,okWindowauthorname:okWindowauthorname,okWindowauthortime:okWindowauthortime,okWindowpoetryname:okWindowpoetryname,resultTextnext:resultTextnext,okWindowRewardText:okWindowRewardText,okWindowEyebrow:okWindowEyebrow}}"></template>
+    <template is="wrongWindow" data="{{bindokWindowbtn:bindokWindowbtn,okWindowShowindex:okWindowShowindex,okWindowcontenttext:okWindowcontenttext,okWindowtranslateparas:okWindowtranslateparas,okWindowappreciationparas:okWindowappreciationparas,bindokWindowNextbtn:bindokWindowNextbtn,okWindowauthorparas:okWindowauthorparas,wrongWindowshow:wrongWindowshow,okWindowbtnlist:okWindowbtnlist,okWindowTabLabels:okWindowTabLabels,okWindowauthorname:okWindowauthorname,okWindowauthortime:okWindowauthortime,okWindowpoetryname:okWindowpoetryname,resultTextnext:resultTextnext,wrongWindowRewardText:wrongWindowRewardText}}"></template>
+
+    <view class="hearder">
+        <button class="nav-back" bindtap="bindReturnTap" hover-class="nav-back--hover" aria-label="返回">
+            <view class="nav-back__arrow"></view>
+        </button>
+        <view class="quiz-title">第<text class="quiz-title__num">{{currlevelnum}}</text>关</view>
+        <view class="coin-pill">
+            <view class="coin"></view>
+            <text class="coin-pill__text">{{usergoldcoin}}</text>
+        </view>
+    </view>
+
+    <view class="quiz-main">
+        <view class="stateBox" wx:if="{{loading}}">
+            <view class="stateSpinner"></view>
+            <text class="stateText">题目加载中...</text>
+        </view>
+        <view class="stateBox" wx:elif="{{loadError}}">
+            <text class="stateText">题目加载失败，请检查网络后重试</text>
+            <button class="stateBtn" bindtap="getSubjectData">重新加载</button>
+        </view>
+        <view class="stateBox" wx:elif="{{allPassed}}">
+            <text class="stateText">恭喜通关！你已经通过了所有关卡</text>
+            <button class="stateBtn" bindtap="bindReturnTap">返回首页</button>
+        </view>
+
+        <block wx:else>
+            <view class="question-card">
+                <view class="question-meta">
+                    <text class="question-type">{{subjectType}}</text>
+                    <view class="question-rule"></view>
+                    <text class="question-grade" wx:if="{{gradeName}}">{{gradeName}}</text>
+                </view>
+                <view class="question-body">
+                    <image wx:if="{{imageHave}}" class="question-image" src="{{imageName}}" mode="aspectFit"></image>
+                    <text wx:else class="question-text {{subjectalignleft?'question-text--left':''}}">{{textcontent}}</text>
+                </view>
+            </view>
+
+            <view class="action-row">
+                <button class="action-btn" bindtap="bindHelpAnswerTap" hover-class="action-btn--hover">
+                    <text class="action-btn__label">求助</text>
+                    <text class="action-btn__tip">30金币</text>
+                </button>
+                <button class="action-btn" bindtap="bindSkipTap" hover-class="action-btn--hover">
+                    <text class="action-btn__label">跳过</text>
+                    <text class="action-btn__tip">看广告</text>
+                </button>
+                <button class="action-btn" bindtap="bindRefreshTap" hover-class="action-btn--hover">
+                    <text class="action-btn__label">换题</text>
+                    <text class="action-btn__tip">免费</text>
+                </button>
+                <button class="action-btn" open-type="share" hover-class="action-btn--hover">
+                    <text class="action-btn__label">分享</text>
+                    <text class="action-btn__tip">邀好友</text>
+                </button>
+            </view>
+
+            <view class="{{resuletextDisplay?'resuleAlltextshow':'resuleAlltexthide'}}">
+                <view class="resultTextArea">
+                    <button wx:for="{{resultTextShow}}" wx:for-item="result" wx:for-index="index" wx:key="index"
+                        bindtap="bindResultTap"
+                        class="{{resultTextShowIsabled[index]==1?'resultTextArea-button':'resultTextArea-button-Disable'}}"
+                        id="resultbutton_{{index}}" plain="true">
+                        <text class="resultTextAreatext">{{result}}</text>
+                    </button>
+                </view>
+                <view class="wordlistArea">
+                    <button wx:for="{{wordlist}}" wx:for-item="word" wx:for-index="index" wx:key="index"
+                        bindtap="bindWordTap"
+                        class="{{wordShowStatus[index]==1?'wordlistArea-button':'wordlistArea-button-hide'}}"
+                        id="wordbutton_{{index}}" plain="true">
+                        <text class="wordlistAreatext">{{word}}</text>
+                    </button>
+                </view>
+            </view>
+
+            <view class="{{resuletextDisplay?'listAbchide':'listAbcshow'}}">
+                <button wx:for="{{resultSelecttext}}" wx:for-item="word" wx:for-index="index" wx:key="index"
+                    bindtap="bindSelectTap" class="choice-item" id="swordbutton_{{index}}" plain="true" hover-class="choice-item--hover">
+                    <text class="choice-item__text" style="font-size:{{word.length<12?36:word.length>20?24:30}}rpx">{{word}}</text>
+                </button>
+            </view>
+        </block>
+    </view>
+</view>

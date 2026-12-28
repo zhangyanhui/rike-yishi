@@ -1,0 +1,20 @@
+﻿<view class="page-root">
+    <view class="page-grain"></view>
+    <view class="page-watermark">诗</view>
+    <view class="container">
+        <view class="login-brand">
+            <view class="login-brand__seal">诗</view>
+            <text class="login-brand__text">日课一诗</text>
+        </view>
+        <view class="wechatapp">
+            <view class="auth-title">设置昵称</view>
+            <view class="auth-subtitle">保存闯关进度，和好友一起冲榜</view>
+        </view>
+        <view class="panels">
+            <form bindsubmit="formsubmit">
+                <input name="nickname" class="input1" placeholder-style="text-align:center;color:#a39e90;" placeholder="请填写昵称" type="nickname" maxlength="20" bindnicknamereview="onNicknameReview" />
+                <button form-type="submit" class="login-btn" hover-class="login-btn--hover" loading="{{submitting}}" disabled="{{submitting}}">保存并开始闯关</button>
+            </form>
+        </view>
+    </view>
+</view>
