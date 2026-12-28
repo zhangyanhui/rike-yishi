@@ -4,6 +4,18 @@
 
 本仓库只开源代码，不包含题库数据。运行所需的题库（1129 条诗词题目及译文、赏析、作者介绍）需要关注公众号领取后，导入自己的云开发数据库。
 
+## 效果图
+
+<p align="center">
+  <img src="screenshots/home.jpg" width="200" alt="首页">
+  <img src="screenshots/quiz.jpg" width="200" alt="答题闯关">
+  <img src="screenshots/quiz-result.jpg" width="200" alt="答题结果与学习弹窗">
+</p>
+<p align="center">
+  <img src="screenshots/poster.jpg" width="200" alt="每日一诗海报">
+  <img src="screenshots/battle.jpg" width="200" alt="好友对战">
+</p>
+
 ## 题库领取
 
 1. 关注微信公众号「数星河Tech」
