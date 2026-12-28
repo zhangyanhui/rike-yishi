@@ -24,7 +24,7 @@
 
 1. 关注微信公众号「数星河Tech」
 2. 在公众号对话框回复「题库」
-3. 按自动回复的提示下载 `shici_info.json`
+3. 按自动回复的提示下载 `shici_info.zip`，解压得到 `shici_info.json`（包内另附 `领取说明.txt` 和 `示例数据/`）
 
 `shici_info.json` 是微信云数据库可直接导入的 JSON Lines 格式（每行一个 JSON 对象，共 1129 条），对应数据库集合 `shici_info`。
 
@@ -80,7 +80,7 @@ var RESOURCE_ENV = "你的云环境ID";
 
 ### 4. 导入题库
 
-1. 按上文「题库领取」获取 `shici_info.json`
+1. 按上文「题库领取」获取压缩包，解压出 `shici_info.json`
 2. 云开发控制台 -> 数据库 -> 选择 `shici_info` 集合 -> 导入
 3. 选择 `shici_info.json`，冲突处理模式首次选 `Insert`，更新已有题库选 `Upsert`
 
@@ -109,7 +109,42 @@ var RESOURCE_ENV = "你的云环境ID";
 
 如果使用自己的题库，请保证 `level` 连续且唯一，并按题目数量修改 `cloudfunctions/battle/index.js` 中的 `MAX_LEVEL`。
 
-### 5. 部署云函数
+### 5. 其他集合的字段结构
+
+`user_info` 和 `battle_rooms` 不需要导入数据：前者在用户首次登录时由小程序自动写入，后者由云函数 `battle` 在首次对战时自动创建并写入。`shici_info.zip` 里的 `示例数据/` 目录放了这两张表各一条示例记录（已脱敏，仅用于看结构，导入后可在云开发控制台直接看到；不需要时删掉即可）。
+
+**user_info**（一条记录 = 一个用户）
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `_openid` | string | 用户 openid，小程序写入时系统自动带上，云函数按它定位用户 |
+| `nickName` | string | 昵称 |
+| `pass` | number | 已通过的关卡数，闯关榜按它降序（同关再比 `credit`） |
+| `credit` | number | 金币数 |
+| `isGuest` | boolean | 是否游客，正常登录后为 `false` |
+| `battleWins` / `battleLosses` / `battleDraws` | number | 对战胜 / 负 / 平场次 |
+| `battleTotal` | number | 对战总场次 |
+| `battleStreak` | number | 当前连胜 |
+| `battleBestStreak` | number | 最高连胜 |
+| `battleUpdatedAt` | number | 最近一次对战结算的时间戳（毫秒） |
+
+早期版本还写入过 `avatarUrl`、`stars`、`createTime`、`updateTime`，当前代码已不再使用，可忽略。
+
+**battle_rooms**（一条记录 = 一个对战房间）
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `roomCode` | string | 6 位房间号（字符集 `23456789ABCDEFGHJKLMNPQRSTUVWXYZ`） |
+| `status` | string | `waiting` 等待加入 / `playing` 对战中 / `finished` 已结束 |
+| `durationSec` | number | 单局时长（秒），默认 60 |
+| `creatorOpenid` / `guestOpenid` | string | 房主 / 挑战者 openid，等待时 `guestOpenid` 为 `""` |
+| `creator` / `guest` | object | `{ nickName, initial }`，昵称与首字；等待时 `guest` 为 `null` |
+| `questions` | array | 本局题目，最多 40 道，每项 `{ qid, item, wordlist, answer }`；`item` 为题库 `shicilist[0]` 的精简字段（`resulttext` / `selecttext` / `topictype` / `itemtype` / `content` / `imagename` / `shiciContent` / `shiciName` / `shiciAuthor` / `chaodai`） |
+| `creatorResult` / `guestResult` | object | `{ correct, elapsedMs, submittedAt }`，未交卷为 `null`；先比 `correct` 多者胜，相同比 `elapsedMs` 小者胜 |
+| `winner` | string | `creator` / `guest` / `draw`，未结束为 `""` |
+| `createdAt` / `startedAt` / `finishedAt` | number | 创建 / 开局 / 结束的毫秒时间戳，未发生为 0 |
+
+### 6. 部署云函数
 
 在开发者工具中展开 `cloudfunctions/`，对以下目录逐个右键 ->「上传并部署：云端安装依赖」：
 
@@ -118,7 +153,7 @@ var RESOURCE_ENV = "你的云环境ID";
 - `getOpenid`：获取 openid 的普通版本（可选）
 - `cloudbase_auth`：环境共享鉴权（仅使用环境共享时需要）
 
-### 6. 编译运行
+### 7. 编译运行
 
 完成以上配置后编译即可在模拟器或真机预览。涉及登录、云函数调用与广告的功能建议在真机上测试。
 
