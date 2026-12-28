@@ -18,6 +18,10 @@
 
 ## 题库领取
 
+<p align="center">
+  <img src="assets/wechat-search.png" width="460" alt="扫码或微信搜一搜「数星河Tech」">
+</p>
+
 1. 关注微信公众号「数星河Tech」
 2. 在公众号对话框回复「题库」
 3. 按自动回复的提示下载 `shici_info.json`
